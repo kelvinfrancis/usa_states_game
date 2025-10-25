@@ -17,10 +17,7 @@ while len(guess_states) < 50:
 
     if user_guess == "Exit":
         # Generate file with missed states
-        missed_states = []
-        for state in all_states:
-            if state not in guess_states:
-                missed_states.append(state)
+        missed_states = [state for state in all_states if state not in guess_states]
         df = pandas.DataFrame(missed_states)
         df.to_csv('missed_states.csv')
         break
